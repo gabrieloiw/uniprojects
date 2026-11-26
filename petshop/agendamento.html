@@ -1,0 +1,505 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Agende banho e tosa no Focinho Feliz Pet Shop: cadastro do tutor e do pet, tele-busca ou entrega na loja, dia e horário.">
+  <meta name="author" content="Gabriel Ferreira">
+  <title>Agendamento | Focinho Feliz Pet Shop</title>
+
+  <!-- Acessibilidade: aplica o tamanho da letra e o contraste escolhidos antes de a página aparecer -->
+  <script src="js/acessibilidade.js"></script>
+
+  <!-- Ícone da aba do navegador -->
+  <link rel="icon" href="imagens/logo.svg" type="image/svg+xml">
+
+  <!-- Fonte Nunito (Google Fonts) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&display=swap">
+
+  <!-- Bootstrap 5.3 e Bootstrap Icons pela CDN jsDelivr.
+       O "integrity" confere se o arquivo recebido é exatamente o original. -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/css/bootstrap.min.css" integrity="sha384-yEPZ7jP9S0QKiUQ0m3jjsO4ProIW7wvR9gXkI7JOGa2XVsw53Yke2bsdkBbjmmiX" crossorigin="anonymous">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.2/font/bootstrap-icons.min.css" integrity="sha384-nWN3KqaaVcbEsCjLSV+2jMjh62Iny/+mN3srM8TZeM8N6aj7eDl5wwYggjAJ4/sJ" crossorigin="anonymous">
+
+  <!-- Estilos do site (depois do Bootstrap, para poder ajustá-lo) -->
+  <link rel="stylesheet" href="css/estilo.css">
+
+  <!-- Scripts com "defer": rodam depois que o HTML todo foi lido, nesta ordem.
+       js/agendamento.js usa o horário de funcionamento definido em js/principal.js. -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/js/bootstrap.bundle.min.js" integrity="sha384-WyOxWvTyr1QaMPfiPJSv76iReVthorl5uWlFtZPyK0IEB0hGzo9y5Bp9mYanr8Bu" crossorigin="anonymous" defer></script>
+  <script src="js/principal.js" defer></script>
+  <script src="js/agendamento.js" defer></script>
+</head>
+<body>
+  <!-- Primeiro item da página: quem navega pelo teclado ou leitor de tela pula direto ao conteúdo -->
+  <a class="pular-conteudo" href="#conteudo">Pular para o conteúdo</a>
+
+  <!-- ===================== CABEÇALHO (igual em todas as páginas) ===================== -->
+  <header id="topo" tabindex="-1">
+    <!-- Faixa do topo: endereço, telefone, horário, situação da loja e acessibilidade -->
+    <div class="faixa-topo">
+      <div class="container">
+        <p>
+          <span class="item-topo"><i class="bi bi-geo-alt" aria-hidden="true"></i>Avenida das Quatro Patas, 123 – Porto Alegre/RS</span>
+          <span class="separador" aria-hidden="true">|</span>
+          <span class="item-topo"><i class="bi bi-telephone" aria-hidden="true"></i>Telefone: (51) 0000-0000</span>
+        </p>
+        <p>
+          <span class="item-topo"><i class="bi bi-clock" aria-hidden="true"></i>Segunda a sexta, das 8h às 19h</span>
+          <span class="separador" aria-hidden="true">|</span>
+          <span class="item-topo">Sábado, das 8h às 14h</span>
+          <!-- "Aberto agora" ou "Fechado agora": escrito por js/principal.js -->
+          <span id="situacao-loja" class="situacao"></span>
+        </p>
+        <!-- Botões de acessibilidade (js/acessibilidade.js) -->
+        <div class="acessibilidade" role="group" aria-labelledby="titulo-acessibilidade">
+          <span id="titulo-acessibilidade" class="acessibilidade-titulo"><i class="bi bi-universal-access" aria-hidden="true"></i>Acessibilidade</span>
+          <button type="button" class="btn btn-sm" data-letra="diminuir" aria-label="Diminuir o tamanho da letra">A-</button>
+          <button type="button" class="btn btn-sm" data-letra="padrao" aria-label="Voltar ao tamanho padrão da letra">A</button>
+          <button type="button" class="btn btn-sm" data-letra="aumentar" aria-label="Aumentar o tamanho da letra">A+</button>
+          <button type="button" class="btn btn-sm" id="botao-contraste" aria-pressed="false"><i class="bi bi-circle-half" aria-hidden="true"></i>Alto contraste</button>
+          <span id="aviso-acessibilidade" class="visually-hidden" aria-live="polite"></span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Logotipo, nome e slogan (nesta página, sem o botão "Agendar": já estamos nele) -->
+    <div class="marca">
+      <div class="container">
+        <img src="imagens/logo.svg" alt="" width="64" height="64">
+        <div>
+          <h1>Focinho Feliz Pet Shop</h1>
+          <p>Cuidado e carinho para o seu melhor amigo.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Menu principal: no celular vira o botão "Menu", que abre e fecha a lista (Bootstrap) -->
+    <nav class="navbar navbar-expand-md menu-principal" aria-label="Menu principal">
+      <div class="container">
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menu-links" aria-controls="menu-links" aria-expanded="false">
+          <i class="bi bi-list" aria-hidden="true"></i> Menu
+        </button>
+        <div class="collapse navbar-collapse" id="menu-links">
+          <ul class="navbar-nav">
+            <li class="nav-item"><a class="nav-link" href="index.html">Início</a></li>
+            <li class="nav-item"><a class="nav-link" href="produtos.html">Produtos</a></li>
+            <li class="nav-item"><a class="nav-link" href="servicos.html">Serviços</a></li>
+            <li class="nav-item"><a class="nav-link active" aria-current="page" href="agendamento.html">Agendamento</a></li>
+            <li class="nav-item"><a class="nav-link" href="contato.html">Contato</a></li>
+          </ul>
+        </div>
+      </div>
+    </nav>
+  </header>
+
+  <!-- ===================== CONTEÚDO ===================== -->
+  <main id="conteudo" tabindex="-1" class="container py-4">
+    <h2>Agendamento de banho e tosa</h2>
+    <p class="lead">Cadastre você e o seu pet e escolha o serviço, a forma de atendimento, o dia e o horário.</p>
+    <p>O agendamento pelo site é para <strong>banho</strong> e <strong>tosa</strong>. Consulta veterinária, vacinação, creche e hotel são agendados pelo telefone <span class="text-nowrap">(51) 0000-0000</span>. Os campos com asterisco (<span class="obrigatorio">*</span>) são obrigatórios.</p>
+
+    <!-- Lista do que falta corrigir: aparece quando a confirmação encontra erros (js/agendamento.js) -->
+    <div id="resumo-erros" class="alert alert-danger" tabindex="-1" aria-labelledby="titulo-erros" hidden>
+      <h3 id="titulo-erros" class="h6 fw-bold">Falta corrigir alguns campos:</h3>
+      <ul class="mb-0"></ul>
+    </div>
+
+    <div class="row g-4">
+      <div class="col-lg-8">
+        <!-- novalidate: as mensagens de erro são as do js/agendamento.js, em português e
+             ao lado de cada campo, em vez dos balões que mudam de navegador para navegador -->
+        <form id="form-agendamento" novalidate>
+
+          <!-- ========== 1. Dados do tutor (cliente) ========== -->
+          <fieldset class="bloco-form">
+            <legend><h3 class="titulo-passo"><span class="numero-passo">1</span> Seus dados</h3></legend>
+            <div class="row g-3">
+              <div class="col-md-8">
+                <label for="nome" class="form-label">Nome completo <span class="obrigatorio" aria-hidden="true">*</span></label>
+                <input type="text" class="form-control" id="nome" name="nome" placeholder="Ex.: Maria da Silva" autocomplete="name" minlength="3" maxlength="80" required aria-describedby="erro-nome">
+                <div class="invalid-feedback" id="erro-nome" data-rotulo="Nome completo"></div>
+              </div>
+              <div class="col-md-4">
+                <label for="cpf" class="form-label">CPF <span class="obrigatorio" aria-hidden="true">*</span></label>
+                <input type="text" class="form-control" id="cpf" name="cpf" placeholder="000.000.000-00" inputmode="numeric" maxlength="14" pattern="\d{3}\.\d{3}\.\d{3}-\d{2}" required aria-describedby="erro-cpf">
+                <div class="invalid-feedback" id="erro-cpf" data-rotulo="CPF"></div>
+              </div>
+
+              <div class="col-12">
+                <fieldset>
+                  <legend class="legenda-grupo">Sexo <span class="obrigatorio" aria-hidden="true">*</span></legend>
+                  <div class="form-check form-check-inline">
+                    <input class="form-check-input" type="radio" name="sexo" id="sexo-feminino" value="feminino" required aria-describedby="erro-sexo">
+                    <label class="form-check-label" for="sexo-feminino">Feminino</label>
+                  </div>
+                  <div class="form-check form-check-inline">
+                    <input class="form-check-input" type="radio" name="sexo" id="sexo-masculino" value="masculino" aria-describedby="erro-sexo">
+                    <label class="form-check-label" for="sexo-masculino">Masculino</label>
+                  </div>
+                  <div class="form-check form-check-inline">
+                    <input class="form-check-input" type="radio" name="sexo" id="sexo-outro" value="outro" aria-describedby="erro-sexo">
+                    <label class="form-check-label" for="sexo-outro">Outro</label>
+                  </div>
+                  <div class="form-check form-check-inline">
+                    <input class="form-check-input" type="radio" name="sexo" id="sexo-nao-informado" value="nao-informado" aria-describedby="erro-sexo">
+                    <label class="form-check-label" for="sexo-nao-informado">Prefiro não informar</label>
+                  </div>
+                  <div class="invalid-feedback" id="erro-sexo" data-rotulo="Sexo"></div>
+                </fieldset>
+              </div>
+
+              <div class="col-md-6">
+                <label for="telefone" class="form-label">Telefone ou celular com DDD <span class="obrigatorio" aria-hidden="true">*</span></label>
+                <input type="tel" class="form-control" id="telefone" name="telefone" placeholder="(51) 90000-0000" autocomplete="tel" maxlength="15" pattern="\(\d{2}\) \d{4,5}-\d{4}" required aria-describedby="erro-telefone">
+                <div class="invalid-feedback" id="erro-telefone" data-rotulo="Telefone"></div>
+              </div>
+              <div class="col-md-6">
+                <label for="email" class="form-label">E-mail <span class="obrigatorio" aria-hidden="true">*</span></label>
+                <input type="email" class="form-control" id="email" name="email" placeholder="nome@exemplo.com" autocomplete="email" maxlength="100" pattern="[^@\s]+@[^@\s]+\.[^@\s]+" required aria-describedby="erro-email">
+                <div class="invalid-feedback" id="erro-email" data-rotulo="E-mail"></div>
+              </div>
+
+              <div class="col-12">
+                <fieldset>
+                  <legend class="legenda-grupo">Endereço</legend>
+                  <p class="form-text mt-0">Na tele-busca, é neste endereço que buscamos e entregamos o pet.</p>
+                  <div class="row g-3">
+                    <div class="col-sm-4 col-md-3">
+                      <label for="cep" class="form-label">CEP <span class="obrigatorio" aria-hidden="true">*</span></label>
+                      <input type="text" class="form-control" id="cep" name="cep" placeholder="00000-000" inputmode="numeric" autocomplete="postal-code" maxlength="9" pattern="\d{5}-\d{3}" required aria-describedby="erro-cep">
+                      <div class="invalid-feedback" id="erro-cep" data-rotulo="CEP"></div>
+                    </div>
+                    <div class="col-sm-8 col-md-9">
+                      <label for="rua" class="form-label">Rua ou avenida <span class="obrigatorio" aria-hidden="true">*</span></label>
+                      <input type="text" class="form-control" id="rua" name="rua" placeholder="Ex.: Rua dos Andradas" autocomplete="address-line1" maxlength="100" required aria-describedby="erro-rua">
+                      <div class="invalid-feedback" id="erro-rua" data-rotulo="Rua ou avenida"></div>
+                    </div>
+                    <div class="col-sm-4 col-md-3">
+                      <label for="numero" class="form-label">Número <span class="obrigatorio" aria-hidden="true">*</span></label>
+                      <input type="text" class="form-control" id="numero" name="numero" placeholder="Ex.: 123" maxlength="10" required aria-describedby="erro-numero">
+                      <div class="invalid-feedback" id="erro-numero" data-rotulo="Número"></div>
+                    </div>
+                    <div class="col-sm-8 col-md-9">
+                      <label for="complemento" class="form-label">Complemento</label>
+                      <input type="text" class="form-control" id="complemento" name="complemento" placeholder="Ex.: apto 301, bloco B" autocomplete="address-line2" maxlength="60">
+                    </div>
+                    <div class="col-md-5">
+                      <label for="bairro" class="form-label">Bairro <span class="obrigatorio" aria-hidden="true">*</span></label>
+                      <input type="text" class="form-control" id="bairro" name="bairro" placeholder="Ex.: Jardim" maxlength="60" required aria-describedby="erro-bairro">
+                      <div class="invalid-feedback" id="erro-bairro" data-rotulo="Bairro"></div>
+                    </div>
+                    <div class="col-sm-8 col-md-5">
+                      <label for="cidade" class="form-label">Cidade <span class="obrigatorio" aria-hidden="true">*</span></label>
+                      <input type="text" class="form-control" id="cidade" name="cidade" placeholder="Ex.: Porto Alegre" autocomplete="address-level2" maxlength="60" required aria-describedby="erro-cidade">
+                      <div class="invalid-feedback" id="erro-cidade" data-rotulo="Cidade"></div>
+                    </div>
+                    <div class="col-sm-4 col-md-2">
+                      <label for="uf" class="form-label">UF <span class="obrigatorio" aria-hidden="true">*</span></label>
+                      <select class="form-select" id="uf" name="uf" autocomplete="address-level1" required aria-describedby="erro-uf">
+                        <option value="AC">AC</option>
+                        <option value="AL">AL</option>
+                        <option value="AP">AP</option>
+                        <option value="AM">AM</option>
+                        <option value="BA">BA</option>
+                        <option value="CE">CE</option>
+                        <option value="DF">DF</option>
+                        <option value="ES">ES</option>
+                        <option value="GO">GO</option>
+                        <option value="MA">MA</option>
+                        <option value="MT">MT</option>
+                        <option value="MS">MS</option>
+                        <option value="MG">MG</option>
+                        <option value="PA">PA</option>
+                        <option value="PB">PB</option>
+                        <option value="PR">PR</option>
+                        <option value="PE">PE</option>
+                        <option value="PI">PI</option>
+                        <option value="RJ">RJ</option>
+                        <option value="RN">RN</option>
+                        <option value="RS" selected>RS</option>
+                        <option value="RO">RO</option>
+                        <option value="RR">RR</option>
+                        <option value="SC">SC</option>
+                        <option value="SP">SP</option>
+                        <option value="SE">SE</option>
+                        <option value="TO">TO</option>
+                      </select>
+                      <div class="invalid-feedback" id="erro-uf" data-rotulo="UF"></div>
+                    </div>
+                  </div>
+                </fieldset>
+              </div>
+            </div>
+          </fieldset>
+
+          <!-- ========== 2. Dados do pet ========== -->
+          <fieldset class="bloco-form">
+            <legend><h3 class="titulo-passo"><span class="numero-passo">2</span> Dados do pet</h3></legend>
+            <div class="row g-3">
+              <div class="col-md-6">
+                <label for="pet" class="form-label">Nome do pet <span class="obrigatorio" aria-hidden="true">*</span></label>
+                <input type="text" class="form-control" id="pet" name="pet" placeholder="Ex.: Thor" maxlength="40" required aria-describedby="erro-pet">
+                <div class="invalid-feedback" id="erro-pet" data-rotulo="Nome do pet"></div>
+              </div>
+              <div class="col-md-6">
+                <fieldset>
+                  <legend class="legenda-grupo">Espécie <span class="obrigatorio" aria-hidden="true">*</span></legend>
+                  <div class="form-check form-check-inline">
+                    <input class="form-check-input" type="radio" name="especie" id="especie-cao" value="cao" required aria-describedby="erro-especie">
+                    <label class="form-check-label" for="especie-cao">Cão</label>
+                  </div>
+                  <div class="form-check form-check-inline">
+                    <input class="form-check-input" type="radio" name="especie" id="especie-gato" value="gato" aria-describedby="erro-especie">
+                    <label class="form-check-label" for="especie-gato">Gato</label>
+                  </div>
+                  <div class="invalid-feedback" id="erro-especie" data-rotulo="Espécie"></div>
+                </fieldset>
+              </div>
+              <div class="col-md-6">
+                <label for="raca" class="form-label">Raça <span class="obrigatorio" aria-hidden="true">*</span></label>
+                <!-- list: sugestões de raça; js/agendamento.js troca a lista conforme a espécie -->
+                <input type="text" class="form-control" id="raca" name="raca" list="racas-cao" placeholder="Ex.: Shih Tzu ou SRD (sem raça definida)" maxlength="40" required aria-describedby="ajuda-raca erro-raca">
+                <div class="form-text" id="ajuda-raca">Comece a digitar para ver sugestões.</div>
+                <div class="invalid-feedback" id="erro-raca" data-rotulo="Raça"></div>
+                <datalist id="racas-cao">
+                  <option value="SRD (sem raça definida)"></option>
+                  <option value="Beagle"></option>
+                  <option value="Border Collie"></option>
+                  <option value="Buldogue Francês"></option>
+                  <option value="Chihuahua"></option>
+                  <option value="Dachshund (salsicha)"></option>
+                  <option value="Golden Retriever"></option>
+                  <option value="Jack Russell Terrier"></option>
+                  <option value="Labrador"></option>
+                  <option value="Lhasa Apso"></option>
+                  <option value="Maltês"></option>
+                  <option value="Pastor Alemão"></option>
+                  <option value="Pinscher"></option>
+                  <option value="Poodle"></option>
+                  <option value="Pug"></option>
+                  <option value="Schnauzer"></option>
+                  <option value="Shih Tzu"></option>
+                  <option value="Spitz Alemão (lulu da Pomerânia)"></option>
+                  <option value="Yorkshire Terrier"></option>
+                </datalist>
+                <datalist id="racas-gato">
+                  <option value="SRD (sem raça definida)"></option>
+                  <option value="Angorá"></option>
+                  <option value="Bengal"></option>
+                  <option value="British Shorthair"></option>
+                  <option value="Maine Coon"></option>
+                  <option value="Persa"></option>
+                  <option value="Ragdoll"></option>
+                  <option value="Siamês"></option>
+                  <option value="Sphynx"></option>
+                </datalist>
+              </div>
+              <div class="col-sm-6 col-md-3">
+                <label for="idade" class="form-label">Idade (anos) <span class="obrigatorio" aria-hidden="true">*</span></label>
+                <input type="number" class="form-control" id="idade" name="idade" placeholder="Ex.: 3" min="0" max="30" step="1" required aria-describedby="ajuda-idade erro-idade">
+                <div class="form-text" id="ajuda-idade">0 se tiver menos de 1 ano.</div>
+                <div class="invalid-feedback" id="erro-idade" data-rotulo="Idade"></div>
+              </div>
+              <div class="col-sm-6 col-md-3">
+                <label for="porte" class="form-label">Porte <span class="obrigatorio" aria-hidden="true">*</span></label>
+                <select class="form-select" id="porte" name="porte" required aria-describedby="erro-porte">
+                  <option value="">Selecione</option>
+                  <option value="pequeno">Pequeno (até 10 kg)</option>
+                  <option value="medio">Médio (10 a 25 kg)</option>
+                  <option value="grande">Grande (mais de 25 kg)</option>
+                </select>
+                <div class="invalid-feedback" id="erro-porte" data-rotulo="Porte"></div>
+              </div>
+              <div class="col-12">
+                <label for="observacoes" class="form-label">Observações</label>
+                <textarea class="form-control" id="observacoes" name="observacoes" rows="3" maxlength="300" placeholder="Ex.: tem alergia a perfume, fica nervoso com o secador..." aria-describedby="contador-observacoes"></textarea>
+                <div class="form-text contador" id="contador-observacoes">0 de 300 caracteres</div>
+              </div>
+              <div class="col-12">
+                <div class="form-check">
+                  <input class="form-check-input" type="checkbox" id="vacinas" name="vacinas" value="sim" required aria-describedby="erro-vacinas">
+                  <label class="form-check-label" for="vacinas">Confirmo que a vacinação do meu pet está em dia <span class="obrigatorio" aria-hidden="true">*</span></label>
+                  <div class="invalid-feedback" id="erro-vacinas" data-rotulo="Vacinação"></div>
+                </div>
+              </div>
+            </div>
+          </fieldset>
+
+          <!-- ========== 3. Serviço e agendamento ========== -->
+          <fieldset class="bloco-form">
+            <legend><h3 class="titulo-passo"><span class="numero-passo">3</span> Serviço e agendamento</h3></legend>
+            <div class="row g-3">
+              <div class="col-12">
+                <fieldset>
+                  <!-- Caixas de marcar não têm "required" para grupo: o aviso de obrigatório vai escrito para o leitor de tela -->
+                  <legend class="legenda-grupo">Serviço: escolha um ou os dois <span class="obrigatorio" aria-hidden="true">*</span><span class="visually-hidden"> (obrigatório)</span></legend>
+                  <div class="row g-2">
+                    <div class="col-sm-6">
+                      <div class="form-check opcao-cartao">
+                        <input class="form-check-input" type="checkbox" name="servicos" id="servico-banho" value="banho" aria-describedby="erro-servicos">
+                        <label class="form-check-label" for="servico-banho">
+                          <i class="bi bi-droplet icone" aria-hidden="true"></i> <strong>Banho</strong> · <span class="opcao-preco">R$ 50,00</span>
+                          <span class="d-block small text-body-secondary">Shampoo neutro, secagem, escovação, ouvidos e unhas.</span>
+                        </label>
+                      </div>
+                    </div>
+                    <div class="col-sm-6">
+                      <div class="form-check opcao-cartao">
+                        <input class="form-check-input" type="checkbox" name="servicos" id="servico-tosa" value="tosa" aria-describedby="erro-servicos">
+                        <label class="form-check-label" for="servico-tosa">
+                          <i class="bi bi-scissors icone" aria-hidden="true"></i> <strong>Tosa</strong> · <span class="opcao-preco">R$ 40,00</span>
+                          <span class="d-block small text-body-secondary">Higiênica ou na tesoura, de acordo com a raça.</span>
+                        </label>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="invalid-feedback" id="erro-servicos" data-rotulo="Serviço"></div>
+                </fieldset>
+              </div>
+
+              <div class="col-12">
+                <fieldset>
+                  <legend class="legenda-grupo">Forma de atendimento <span class="obrigatorio" aria-hidden="true">*</span></legend>
+                  <div class="row g-2">
+                    <div class="col-sm-6">
+                      <div class="form-check opcao-cartao">
+                        <input class="form-check-input" type="radio" name="atendimento" id="atendimento-telebusca" value="telebusca" required aria-describedby="erro-atendimento">
+                        <label class="form-check-label" for="atendimento-telebusca">
+                          <i class="bi bi-truck icone" aria-hidden="true"></i> <strong>Tele-busca</strong> · <span class="opcao-preco">+ R$ 30,00</span>
+                          <span class="d-block small text-body-secondary">Buscamos o pet no seu endereço e o levamos de volta (R$ 15,00 por trajeto, até 10 km da loja).</span>
+                        </label>
+                      </div>
+                    </div>
+                    <div class="col-sm-6">
+                      <div class="form-check opcao-cartao">
+                        <input class="form-check-input" type="radio" name="atendimento" id="atendimento-loja" value="loja" aria-describedby="erro-atendimento">
+                        <label class="form-check-label" for="atendimento-loja">
+                          <i class="bi bi-shop icone" aria-hidden="true"></i> <strong>Entrega no local</strong> · <span class="opcao-preco">sem custo</span>
+                          <span class="d-block small text-body-secondary">Você traz o pet à loja no horário marcado e o busca depois do atendimento.</span>
+                        </label>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="invalid-feedback" id="erro-atendimento" data-rotulo="Forma de atendimento"></div>
+                </fieldset>
+              </div>
+
+              <div class="col-sm-6">
+                <label for="data" class="form-label">Data <span class="obrigatorio" aria-hidden="true">*</span></label>
+                <!-- type="date": o navegador mostra um calendário; js/agendamento.js define de hoje até 60 dias -->
+                <input type="date" class="form-control" id="data" name="data" required aria-describedby="ajuda-data erro-data">
+                <div class="form-text" id="ajuda-data">De segunda a sábado. Domingos e feriados: fechado.</div>
+                <div class="invalid-feedback" id="erro-data" data-rotulo="Data"></div>
+              </div>
+              <div class="col-sm-6">
+                <label for="horario" class="form-label"><span id="rotulo-horario">Horário</span> <span class="obrigatorio" aria-hidden="true">*</span></label>
+                <!-- As opções são montadas por js/agendamento.js a partir da data escolhida -->
+                <select class="form-select" id="horario" name="horario" required disabled aria-describedby="ajuda-horario erro-horario">
+                  <option value="">Escolha a data primeiro</option>
+                </select>
+                <div class="form-text" id="ajuda-horario">Os horários livres aparecem depois que você escolhe a data.</div>
+                <div class="invalid-feedback" id="erro-horario" data-rotulo="Horário"></div>
+              </div>
+
+              <div class="col-12">
+                <div class="form-check form-switch">
+                  <input class="form-check-input" type="checkbox" role="switch" id="lembrete" name="lembrete" value="sim" checked>
+                  <label class="form-check-label" for="lembrete">Quero receber um lembrete por WhatsApp no dia anterior</label>
+                </div>
+              </div>
+            </div>
+          </fieldset>
+
+          <!-- No celular o resumo fica embaixo do formulário: o total aparece aqui também -->
+          <p class="d-lg-none total-movel">Total estimado: <strong id="total-movel">R$ 0,00</strong></p>
+
+          <div class="d-flex flex-wrap gap-2">
+            <button type="submit" class="btn btn-ff btn-lg"><i class="bi bi-calendar-check" aria-hidden="true"></i> Confirmar agendamento</button>
+            <button type="reset" class="btn btn-outline-ff btn-lg">Limpar formulário</button>
+          </div>
+        </form>
+      </div>
+
+      <!-- Resumo atualizado a cada campo preenchido (js/agendamento.js) -->
+      <div class="col-lg-4">
+        <aside class="card resumo" aria-labelledby="titulo-resumo">
+          <div class="card-body">
+            <h3 id="titulo-resumo" class="h5"><i class="bi bi-clipboard-check icone" aria-hidden="true"></i> Resumo do agendamento</h3>
+            <dl class="resumo-lista">
+              <dt>Pet</dt>
+              <dd id="resumo-pet">—</dd>
+              <dt>Serviço</dt>
+              <dd id="resumo-servicos">—</dd>
+              <dt>Atendimento</dt>
+              <dd id="resumo-atendimento">—</dd>
+              <dt>Quando</dt>
+              <dd id="resumo-quando">—</dd>
+            </dl>
+            <table class="table table-sm resumo-valores mb-2">
+              <caption class="visually-hidden">Valores do agendamento</caption>
+              <tbody id="resumo-itens">
+                <tr><td colspan="2" class="text-body-secondary">Nenhum serviço escolhido</td></tr>
+              </tbody>
+              <tfoot>
+                <tr>
+                  <th scope="row">Total</th>
+                  <td id="resumo-total">R$ 0,00</td>
+                </tr>
+              </tfoot>
+            </table>
+            <p class="small mb-0" id="resumo-aviso-porte" hidden><i class="bi bi-info-circle" aria-hidden="true"></i> Os valores são de porte pequeno. Para porte médio ou grande, a equipe confirma o valor final com você.</p>
+          </div>
+        </aside>
+      </div>
+    </div>
+
+    <!-- Janela de confirmação (modal do Bootstrap), aberta por js/agendamento.js -->
+    <div class="modal fade" id="modal-confirmacao" tabindex="-1" aria-labelledby="titulo-confirmacao" aria-hidden="true">
+      <div class="modal-dialog modal-dialog-centered modal-dialog-scrollable modal-lg">
+        <div class="modal-content">
+          <div class="modal-header">
+            <h3 class="modal-title h5" id="titulo-confirmacao"><i class="bi bi-check-circle-fill icone" aria-hidden="true"></i> Agendamento confirmado!</h3>
+            <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Fechar"></button>
+          </div>
+          <div class="modal-body">
+            <p>Protocolo: <strong id="confirmacao-protocolo"></strong></p>
+            <dl class="resumo-lista" id="confirmacao-detalhes"></dl>
+            <p class="small text-body-secondary mb-0">Este é um projeto acadêmico: nenhum dado foi enviado, tudo ficou só no seu navegador.</p>
+          </div>
+          <div class="modal-footer">
+            <button type="button" class="btn btn-outline-ff" data-bs-dismiss="modal">Fechar</button>
+            <button type="button" class="btn btn-ff" id="novo-agendamento">Fazer outro agendamento</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- ===================== RODAPÉ (igual em todas as páginas) ===================== -->
+  <footer class="rodape">
+    <div class="container">
+      <nav aria-label="Links do rodapé">
+        <ul class="list-inline">
+          <li class="list-inline-item"><a href="index.html">Início</a></li>
+          <li class="list-inline-item"><a href="produtos.html">Produtos</a></li>
+          <li class="list-inline-item"><a href="servicos.html">Serviços</a></li>
+          <li class="list-inline-item"><a href="agendamento.html">Agendamento</a></li>
+          <li class="list-inline-item"><a href="contato.html">Contato</a></li>
+        </ul>
+      </nav>
+      <address>
+        Focinho Feliz Pet Shop – Avenida das Quatro Patas, 123 – Porto Alegre/RS<br>
+        Telefone: (51) 0000-0000 | E-mail: <a href="mailto:contato@focinhofeliz.example">contato@focinhofeliz.example</a>
+      </address>
+      <p><small>© 2026 Gabriel Ferreira. Projeto acadêmico: o Focinho Feliz é um petshop fictício e não realiza vendas.</small></p>
+      <p class="mb-0"><small>Fotos: <a href="https://www.pexels.com/">Pexels</a>. <a href="https://github.com/gabrieloiw/uniprojects/tree/main/petshop">Código-fonte e ajuda</a>.</small></p>
+    </div>
+  </footer>
+
+  <!-- Volta ao topo: aparece depois de rolar a página (js/principal.js) -->
+  <a href="#topo" class="voltar-topo" id="voltar-topo"><i class="bi bi-arrow-up" aria-hidden="true"></i><span class="visually-hidden">Voltar ao topo</span></a>
+</body>
+</html>

@@ -6,102 +6,245 @@
   <meta name="description" content="Produtos do Focinho Feliz Pet Shop: alimentação, brinquedos e acessórios para cães e gatos.">
   <meta name="author" content="Gabriel Ferreira">
   <title>Produtos | Focinho Feliz Pet Shop</title>
+
+  <!-- Acessibilidade: aplica o tamanho da letra e o contraste escolhidos antes de a página aparecer -->
+  <script src="js/acessibilidade.js"></script>
+
+  <!-- Ícone da aba do navegador -->
+  <link rel="icon" href="imagens/logo.svg" type="image/svg+xml">
+
+  <!-- Fonte Nunito (Google Fonts) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&display=swap">
+
+  <!-- Bootstrap 5.3 e Bootstrap Icons pela CDN jsDelivr.
+       O "integrity" confere se o arquivo recebido é exatamente o original. -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/css/bootstrap.min.css" integrity="sha384-yEPZ7jP9S0QKiUQ0m3jjsO4ProIW7wvR9gXkI7JOGa2XVsw53Yke2bsdkBbjmmiX" crossorigin="anonymous">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.2/font/bootstrap-icons.min.css" integrity="sha384-nWN3KqaaVcbEsCjLSV+2jMjh62Iny/+mN3srM8TZeM8N6aj7eDl5wwYggjAJ4/sJ" crossorigin="anonymous">
+
+  <!-- Estilos do site (depois do Bootstrap, para poder ajustá-lo) -->
+  <link rel="stylesheet" href="css/estilo.css">
+
+  <!-- Scripts com "defer": rodam depois que o HTML todo foi lido, nesta ordem -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/js/bootstrap.bundle.min.js" integrity="sha384-WyOxWvTyr1QaMPfiPJSv76iReVthorl5uWlFtZPyK0IEB0hGzo9y5Bp9mYanr8Bu" crossorigin="anonymous" defer></script>
+  <script src="js/principal.js" defer></script>
 </head>
 <body>
-  <header>
-    <h1>Focinho Feliz Pet Shop</h1>
-    <p>Cuidado e carinho para o seu melhor amigo.</p>
-    <p>Avenida das Quatro Patas, 123 – Porto Alegre/RS | Telefone: (51) 0000-0000</p>
-    <p>Segunda a sexta, das 8h às 19h | Sábado, das 8h às 14h</p>
-    <nav>
-      <ul>
-        <li><a href="index.html">Início</a></li>
-        <li><a href="produtos.html">Produtos</a></li>
-        <li><a href="servicos.html">Serviços</a></li>
-        <li><a href="contato.html">Contato</a></li>
-      </ul>
+  <!-- Primeiro item da página: quem navega pelo teclado ou leitor de tela pula direto ao conteúdo -->
+  <a class="pular-conteudo" href="#conteudo">Pular para o conteúdo</a>
+
+  <!-- ===================== CABEÇALHO (igual em todas as páginas) ===================== -->
+  <header id="topo" tabindex="-1">
+    <!-- Faixa do topo: endereço, telefone, horário, situação da loja e acessibilidade -->
+    <div class="faixa-topo">
+      <div class="container">
+        <p>
+          <span class="item-topo"><i class="bi bi-geo-alt" aria-hidden="true"></i>Avenida das Quatro Patas, 123 – Porto Alegre/RS</span>
+          <span class="separador" aria-hidden="true">|</span>
+          <span class="item-topo"><i class="bi bi-telephone" aria-hidden="true"></i>Telefone: (51) 0000-0000</span>
+        </p>
+        <p>
+          <span class="item-topo"><i class="bi bi-clock" aria-hidden="true"></i>Segunda a sexta, das 8h às 19h</span>
+          <span class="separador" aria-hidden="true">|</span>
+          <span class="item-topo">Sábado, das 8h às 14h</span>
+          <!-- "Aberto agora" ou "Fechado agora": escrito por js/principal.js -->
+          <span id="situacao-loja" class="situacao"></span>
+        </p>
+        <!-- Botões de acessibilidade (js/acessibilidade.js) -->
+        <div class="acessibilidade" role="group" aria-labelledby="titulo-acessibilidade">
+          <span id="titulo-acessibilidade" class="acessibilidade-titulo"><i class="bi bi-universal-access" aria-hidden="true"></i>Acessibilidade</span>
+          <button type="button" class="btn btn-sm" data-letra="diminuir" aria-label="Diminuir o tamanho da letra">A-</button>
+          <button type="button" class="btn btn-sm" data-letra="padrao" aria-label="Voltar ao tamanho padrão da letra">A</button>
+          <button type="button" class="btn btn-sm" data-letra="aumentar" aria-label="Aumentar o tamanho da letra">A+</button>
+          <button type="button" class="btn btn-sm" id="botao-contraste" aria-pressed="false"><i class="bi bi-circle-half" aria-hidden="true"></i>Alto contraste</button>
+          <span id="aviso-acessibilidade" class="visually-hidden" aria-live="polite"></span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Logotipo, nome e slogan -->
+    <div class="marca">
+      <div class="container">
+        <img src="imagens/logo.svg" alt="" width="64" height="64">
+        <div>
+          <h1>Focinho Feliz Pet Shop</h1>
+          <p>Cuidado e carinho para o seu melhor amigo.</p>
+        </div>
+        <a class="btn btn-ff-destaque btn-lg" href="agendamento.html"><i class="bi bi-calendar-check" aria-hidden="true"></i> Agendar banho e tosa</a>
+      </div>
+    </div>
+
+    <!-- Menu principal: no celular vira o botão "Menu", que abre e fecha a lista (Bootstrap) -->
+    <nav class="navbar navbar-expand-md menu-principal" aria-label="Menu principal">
+      <div class="container">
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menu-links" aria-controls="menu-links" aria-expanded="false">
+          <i class="bi bi-list" aria-hidden="true"></i> Menu
+        </button>
+        <div class="collapse navbar-collapse" id="menu-links">
+          <ul class="navbar-nav">
+            <li class="nav-item"><a class="nav-link" href="index.html">Início</a></li>
+            <li class="nav-item"><a class="nav-link active" aria-current="page" href="produtos.html">Produtos</a></li>
+            <li class="nav-item"><a class="nav-link" href="servicos.html">Serviços</a></li>
+            <li class="nav-item"><a class="nav-link" href="agendamento.html">Agendamento</a></li>
+            <li class="nav-item"><a class="nav-link" href="contato.html">Contato</a></li>
+          </ul>
+        </div>
+      </div>
     </nav>
   </header>
 
-  <hr>
-
-  <main>
+  <!-- ===================== CONTEÚDO ===================== -->
+  <main id="conteudo" tabindex="-1" class="container py-4">
     <h2>Produtos</h2>
     <p>Confira dois produtos de cada categoria. Para comprar, venha até a loja ou fale com a gente pelo telefone.</p>
-    <p>Categorias: <a href="#alimentacao">Alimentação</a> | <a href="#brinquedos">Brinquedos</a> | <a href="#acessorios">Acessórios</a></p>
 
-    <section id="alimentacao">
-      <h3>Alimentação</h3>
+    <!-- Atalhos para cada categoria desta página -->
+    <nav aria-label="Categorias de produtos" class="mb-4">
+      <ul class="nav nav-pills categorias">
+        <li class="nav-item"><a class="nav-link" href="#alimentacao"><i class="bi bi-basket" aria-hidden="true"></i> Alimentação</a></li>
+        <li class="nav-item"><a class="nav-link" href="#brinquedos"><i class="bi bi-balloon-heart" aria-hidden="true"></i> Brinquedos</a></li>
+        <li class="nav-item"><a class="nav-link" href="#acessorios"><i class="bi bi-bag-heart" aria-hidden="true"></i> Acessórios</a></li>
+      </ul>
+    </nav>
 
-      <article>
-        <h4>Ração Premium para Cães Adultos – 15 kg</h4>
-        <img src="imagens/racao-caes.jpg" alt="Patas de um cachorro ao lado de um pote cheio de ração" width="400" height="300">
-        <p>Ração seca completa e balanceada para cães adultos de porte médio e grande. Feita com proteínas de alta qualidade e enriquecida com ômega 3 e 6, que ajudam a manter o pelo brilhante e a pele saudável.</p>
-        <p><strong>Valor: R$ 189,90</strong></p>
-      </article>
-
-      <article>
-        <h4>Ração para Gatos Castrados – 3 kg</h4>
-        <img src="imagens/racao-gatos.jpg" alt="Gato cinza comendo ração em um pote verde" width="400" height="300">
-        <p>Ração seca para gatos adultos castrados, com controle de calorias e fibras que ajudam a evitar bolas de pelo. Grãos pequenos, fáceis de mastigar.</p>
-        <p><strong>Valor: R$ 79,90</strong></p>
-      </article>
+    <section id="alimentacao" class="mb-5">
+      <h3><i class="bi bi-basket icone" aria-hidden="true"></i> Alimentação</h3>
+      <div class="row row-cols-1 row-cols-lg-2 g-4">
+        <div class="col">
+          <article class="card cartao h-100">
+            <div class="card-body">
+              <h4 class="card-title h5">Ração Premium para Cães Adultos – 15 kg</h4>
+              <div class="row g-3">
+                <div class="col-sm-5">
+                  <img src="imagens/racao-caes.jpg" class="img-fluid rounded" alt="Patas de um cachorro ao lado de um pote cheio de ração" width="400" height="300">
+                </div>
+                <div class="col-sm-7">
+                  <p class="card-text">Ração seca completa e balanceada para cães adultos de porte médio e grande. Feita com proteínas de alta qualidade e enriquecida com ômega 3 e 6, que ajudam a manter o pelo brilhante e a pele saudável.</p>
+                  <p class="preco"><strong>Valor: R$ 189,90</strong></p>
+                </div>
+              </div>
+            </div>
+          </article>
+        </div>
+        <div class="col">
+          <article class="card cartao h-100">
+            <div class="card-body">
+              <h4 class="card-title h5">Ração para Gatos Castrados – 3 kg</h4>
+              <div class="row g-3">
+                <div class="col-sm-5">
+                  <img src="imagens/racao-gatos.jpg" class="img-fluid rounded" alt="Gato cinza comendo ração em um pote verde" width="400" height="300">
+                </div>
+                <div class="col-sm-7">
+                  <p class="card-text">Ração seca para gatos adultos castrados, com controle de calorias e fibras que ajudam a evitar bolas de pelo. Grãos pequenos, fáceis de mastigar.</p>
+                  <p class="preco"><strong>Valor: R$ 79,90</strong></p>
+                </div>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
     </section>
 
-    <section id="brinquedos">
-      <h3>Brinquedos</h3>
-
-      <article>
-        <h4>Bola de Borracha Maciça</h4>
-        <img src="imagens/bola-borracha.jpg" alt="Cachorro segurando uma bola laranja na boca" width="400" height="300">
-        <p>Bola de borracha natural, maciça e resistente, ideal para brincadeiras de buscar e para cães que adoram morder. Pode ser lavada com água e sabão.</p>
-        <p><strong>Valor: R$ 29,90</strong></p>
-      </article>
-
-      <article>
-        <h4>Varinha Interativa para Gatos</h4>
-        <img src="imagens/varinha-gatos.jpg" alt="Gato cinza brincando com um brinquedo pendurado em uma varinha" width="400" height="300">
-        <p>Varinha flexível com um brinquedo de pelúcia preso a um cordão. Estimula o instinto de caça, ajuda o gato a gastar energia e aproxima o pet do tutor durante a brincadeira.</p>
-        <p><strong>Valor: R$ 24,90</strong></p>
-      </article>
+    <section id="brinquedos" class="mb-5">
+      <h3><i class="bi bi-balloon-heart icone" aria-hidden="true"></i> Brinquedos</h3>
+      <div class="row row-cols-1 row-cols-lg-2 g-4">
+        <div class="col">
+          <article class="card cartao h-100">
+            <div class="card-body">
+              <h4 class="card-title h5">Bola de Borracha Maciça</h4>
+              <div class="row g-3">
+                <div class="col-sm-5">
+                  <img src="imagens/bola-borracha.jpg" class="img-fluid rounded" alt="Cachorro segurando uma bola laranja na boca" width="400" height="300" loading="lazy">
+                </div>
+                <div class="col-sm-7">
+                  <p class="card-text">Bola de borracha natural, maciça e resistente, ideal para brincadeiras de buscar e para cães que adoram morder. Pode ser lavada com água e sabão.</p>
+                  <p class="preco"><strong>Valor: R$ 29,90</strong></p>
+                </div>
+              </div>
+            </div>
+          </article>
+        </div>
+        <div class="col">
+          <article class="card cartao h-100">
+            <div class="card-body">
+              <h4 class="card-title h5">Varinha Interativa para Gatos</h4>
+              <div class="row g-3">
+                <div class="col-sm-5">
+                  <img src="imagens/varinha-gatos.jpg" class="img-fluid rounded" alt="Gato cinza brincando com um brinquedo pendurado em uma varinha" width="400" height="300" loading="lazy">
+                </div>
+                <div class="col-sm-7">
+                  <p class="card-text">Varinha flexível com um brinquedo de pelúcia preso a um cordão. Estimula o instinto de caça, ajuda o gato a gastar energia e aproxima o pet do tutor durante a brincadeira.</p>
+                  <p class="preco"><strong>Valor: R$ 24,90</strong></p>
+                </div>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
     </section>
 
     <section id="acessorios">
-      <h3>Acessórios</h3>
-
-      <article>
-        <h4>Cama Acolchoada – Tamanho M</h4>
-        <img src="imagens/cama-acolchoada.jpg" alt="Cachorro beagle dormindo de barriga para cima em uma cama acolchoada cinza" width="400" height="300">
-        <p>Cama macia com bordas elevadas para o pet apoiar a cabeça. Medidas: 60 x 50 cm. A capa é removível e pode ser lavada na máquina.</p>
-        <p><strong>Valor: R$ 149,90</strong></p>
-      </article>
-
-      <article>
-        <h4>Coleira com Guia</h4>
-        <img src="imagens/coleira-guia.jpg" alt="Cachorro beagle usando uma coleira verde presa a uma guia" width="400" height="300">
-        <p>Conjunto de coleira ajustável e guia de 1,20 m em nylon resistente, com fecho de engate rápido e argola de metal para a plaquinha de identificação.</p>
-        <p><strong>Valor: R$ 59,90</strong></p>
-      </article>
+      <h3><i class="bi bi-bag-heart icone" aria-hidden="true"></i> Acessórios</h3>
+      <div class="row row-cols-1 row-cols-lg-2 g-4">
+        <div class="col">
+          <article class="card cartao h-100">
+            <div class="card-body">
+              <h4 class="card-title h5">Cama Acolchoada – Tamanho M</h4>
+              <div class="row g-3">
+                <div class="col-sm-5">
+                  <img src="imagens/cama-acolchoada.jpg" class="img-fluid rounded" alt="Cachorro beagle dormindo de barriga para cima em uma cama acolchoada cinza" width="400" height="300" loading="lazy">
+                </div>
+                <div class="col-sm-7">
+                  <p class="card-text">Cama macia com bordas elevadas para o pet apoiar a cabeça. Medidas: 60 x 50 cm. A capa é removível e pode ser lavada na máquina.</p>
+                  <p class="preco"><strong>Valor: R$ 149,90</strong></p>
+                </div>
+              </div>
+            </div>
+          </article>
+        </div>
+        <div class="col">
+          <article class="card cartao h-100">
+            <div class="card-body">
+              <h4 class="card-title h5">Coleira com Guia</h4>
+              <div class="row g-3">
+                <div class="col-sm-5">
+                  <img src="imagens/coleira-guia.jpg" class="img-fluid rounded" alt="Cachorro beagle usando uma coleira verde presa a uma guia" width="400" height="300" loading="lazy">
+                </div>
+                <div class="col-sm-7">
+                  <p class="card-text">Conjunto de coleira ajustável e guia de 1,20 m em nylon resistente, com fecho de engate rápido e argola de metal para a plaquinha de identificação.</p>
+                  <p class="preco"><strong>Valor: R$ 59,90</strong></p>
+                </div>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
     </section>
   </main>
 
-  <hr>
-
-  <footer>
-    <nav>
-      <p>
-        <a href="index.html">Início</a> |
-        <a href="produtos.html">Produtos</a> |
-        <a href="servicos.html">Serviços</a> |
-        <a href="contato.html">Contato</a>
-      </p>
-    </nav>
-    <address>
-      Focinho Feliz Pet Shop – Avenida das Quatro Patas, 123 – Porto Alegre/RS<br>
-      Telefone: (51) 0000-0000 | E-mail: <a href="mailto:contato@focinhofeliz.example">contato@focinhofeliz.example</a>
-    </address>
-    <p><small>© 2026 Gabriel Ferreira. Projeto acadêmico: o Focinho Feliz é um petshop fictício e não realiza vendas.</small></p>
-    <p><small>Fotos dos produtos: <a href="https://www.pexels.com/">Pexels</a>. <a href="https://github.com/gabrieloiw/uniprojects/tree/main/petshop">Código-fonte e ajuda</a>.</small></p>
+  <!-- ===================== RODAPÉ (igual em todas as páginas) ===================== -->
+  <footer class="rodape">
+    <div class="container">
+      <nav aria-label="Links do rodapé">
+        <ul class="list-inline">
+          <li class="list-inline-item"><a href="index.html">Início</a></li>
+          <li class="list-inline-item"><a href="produtos.html">Produtos</a></li>
+          <li class="list-inline-item"><a href="servicos.html">Serviços</a></li>
+          <li class="list-inline-item"><a href="agendamento.html">Agendamento</a></li>
+          <li class="list-inline-item"><a href="contato.html">Contato</a></li>
+        </ul>
+      </nav>
+      <address>
+        Focinho Feliz Pet Shop – Avenida das Quatro Patas, 123 – Porto Alegre/RS<br>
+        Telefone: (51) 0000-0000 | E-mail: <a href="mailto:contato@focinhofeliz.example">contato@focinhofeliz.example</a>
+      </address>
+      <p><small>© 2026 Gabriel Ferreira. Projeto acadêmico: o Focinho Feliz é um petshop fictício e não realiza vendas.</small></p>
+      <p class="mb-0"><small>Fotos: <a href="https://www.pexels.com/">Pexels</a>. <a href="https://github.com/gabrieloiw/uniprojects/tree/main/petshop">Código-fonte e ajuda</a>.</small></p>
+    </div>
   </footer>
+
+  <!-- Volta ao topo: aparece depois de rolar a página (js/principal.js) -->
+  <a href="#topo" class="voltar-topo" id="voltar-topo"><i class="bi bi-arrow-up" aria-hidden="true"></i><span class="visually-hidden">Voltar ao topo</span></a>
 </body>
 </html>

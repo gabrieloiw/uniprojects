@@ -1,0 +1,987 @@
+/* =============================================================
+   Focinho Feliz Pet Shop – estilos próprios (fase 2)
+
+   Este arquivo é carregado DEPOIS do Bootstrap (veja o <head> das
+   páginas): as regras daqui completam e ajustam as do Bootstrap.
+
+   Índice
+    1. Cores e fonte
+    2. Base: títulos, links e foco do teclado
+    3. Link "Pular para o conteúdo"
+    4. Cabeçalho: faixa do topo, marca e menu
+    5. Botões do site
+    6. Carrossel (página inicial)
+    7. Cartões e seções
+    8. Tabela de serviços
+    9. Formulário de agendamento e resumo
+   10. Rodapé e botão "voltar ao topo"
+   11. Alto contraste (botão da faixa do topo)
+   12. Menos movimento (preferência do sistema)
+   ============================================================= */
+
+
+/* ---------- 1. Cores e fonte ---------- */
+/* As cores ficam em variáveis para o modo de alto contraste (seção 11)
+   poder trocar os valores num lugar só. */
+:root {
+  --ff-verde: #0f766e;          /* cor principal: botões, ícones, títulos */
+  --ff-verde-escuro: #115e59;   /* menu e botões com o mouse em cima */
+  --ff-verde-noite: #134e4a;    /* faixa do topo, carrossel e rodapé */
+  --ff-verde-claro: #e6f4f1;    /* fundo da opção marcada no formulário */
+  --ff-amarelo: #fbbf24;        /* botão "Agendar" e detalhes */
+  --ff-amarelo-forte: #f59e0b;  /* contorno do foco do teclado */
+  --ff-creme: #fff8ee;          /* fundo do cabeçalho e de algumas seções */
+  --ff-texto: #1f2937;          /* texto principal */
+  --ff-texto-suave: #4b5563;    /* textos de apoio */
+  --ff-titulo: #0f766e;         /* títulos e preços */
+  --ff-borda: #e5e7eb;
+
+  /* Fonte e cores repassadas ao Bootstrap */
+  --bs-body-font-family: "Nunito", system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+  --bs-body-color: var(--ff-texto);
+  --bs-link-color-rgb: 15, 118, 110;
+  --bs-link-hover-color-rgb: 17, 94, 89;
+}
+
+
+/* ---------- 2. Base ---------- */
+/* As classes .h1 a .h5 do Bootstrap (título com tamanho de outro nível) também ficam em negrito */
+h1, h2, h3, h4, h5,
+.h1, .h2, .h3, .h4, .h5 {
+  font-weight: 800;
+}
+
+main h2,
+main h3 {
+  color: var(--ff-titulo);
+}
+
+a {
+  text-underline-offset: .15em;
+}
+
+/* Contorno bem visível em quem recebe o foco pelo teclado (tecla Tab) */
+:focus-visible {
+  outline: 3px solid var(--ff-amarelo-forte);
+  outline-offset: 2px;
+}
+
+/* Ícones decorativos ao lado de títulos e textos */
+.icone {
+  color: var(--ff-verde);
+}
+
+
+/* ---------- 3. Link "Pular para o conteúdo" ---------- */
+/* Fica escondido acima da tela e aparece quando recebe o foco do teclado */
+.pular-conteudo {
+  position: absolute;
+  top: -10rem;
+  left: 1rem;
+  z-index: 1100;
+  padding: .75rem 1.25rem;
+  border-radius: 0 0 .5rem .5rem;
+  background-color: var(--ff-amarelo);
+  color: #1f2937;
+  font-weight: 700;
+}
+
+.pular-conteudo:focus {
+  top: 0;
+}
+
+
+/* ---------- 4. Cabeçalho ---------- */
+
+/* Faixa do topo: endereço, telefone, horário, situação e acessibilidade */
+.faixa-topo {
+  background-color: var(--ff-verde-noite);
+  color: #fff;
+  font-size: .875rem;
+}
+
+.faixa-topo .container {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: .35rem 1.5rem;
+  padding-block: .45rem;
+}
+
+.faixa-topo p {
+  margin: 0;
+}
+
+.faixa-topo .bi {
+  margin-right: .3rem;
+  color: var(--ff-amarelo);
+}
+
+.separador {
+  margin-inline: .4rem;
+  opacity: .6;
+}
+
+/* Cada informação quebra de linha inteira, sem partir no meio */
+.item-topo {
+  display: inline-block;
+}
+
+/* No celular, sem as barras "|": cada informação ocupa o seu espaço */
+@media (max-width: 767.98px) {
+  .faixa-topo .separador {
+    display: none;
+  }
+
+  .faixa-topo .item-topo {
+    margin-right: .9rem;
+  }
+}
+
+/* Situação da loja ("Aberto agora" / "Fechado agora"), escrita por js/principal.js */
+.situacao {
+  display: inline-block;
+  margin-left: .5rem;
+  padding: .05rem .6rem;
+  border-radius: 999px;
+  font-weight: 700;
+  font-size: .8125rem;
+}
+
+.situacao:empty {
+  display: none;
+}
+
+.situacao-aberta {
+  background-color: #bbf7d0;
+  color: #14532d;
+}
+
+.situacao-fechada {
+  background-color: #e5e7eb;
+  color: #1f2937;
+}
+
+/* Botões de acessibilidade: A-, A, A+ e alto contraste */
+.acessibilidade {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: .3rem;
+  margin-left: auto;
+}
+
+.acessibilidade-titulo {
+  margin-right: .2rem;
+  font-weight: 700;
+}
+
+.acessibilidade .btn {
+  --bs-btn-padding-y: .1rem;
+  --bs-btn-padding-x: .55rem;
+  --bs-btn-font-size: .8125rem;
+  --bs-btn-font-weight: 700;
+  --bs-btn-color: #fff;
+  --bs-btn-border-color: rgba(255, 255, 255, .7);
+  --bs-btn-hover-color: #1f2937;
+  --bs-btn-hover-bg: var(--ff-amarelo);
+  --bs-btn-hover-border-color: var(--ff-amarelo);
+  --bs-btn-active-color: #1f2937;
+  --bs-btn-active-bg: var(--ff-amarelo);
+  --bs-btn-active-border-color: var(--ff-amarelo);
+  --bs-btn-focus-shadow-rgb: 251, 191, 36;
+}
+
+/* O ícone acompanha a cor do texto do botão (senão some no botão amarelo) */
+.acessibilidade .btn .bi {
+  color: inherit;
+}
+
+/* Botão de contraste quando está ligado */
+.acessibilidade .btn[aria-pressed="true"] {
+  background-color: var(--ff-amarelo);
+  border-color: var(--ff-amarelo);
+  color: #1f2937;
+}
+
+/* Marca: logotipo, nome e slogan */
+.marca {
+  background-color: var(--ff-creme);
+  border-bottom: 1px solid var(--ff-borda);
+}
+
+.marca .container {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1rem;
+  padding-block: 1.1rem;
+}
+
+.marca img {
+  flex-shrink: 0;
+  width: 52px;
+  height: 52px;
+}
+
+/* Nome e slogan ficam ao lado do logotipo, mesmo no celular */
+.marca .container > div {
+  flex: 1 1 12rem;
+  min-width: 0;
+}
+
+.marca h1 {
+  margin: 0;
+  color: var(--ff-titulo);
+  font-size: clamp(1.4rem, .9rem + 2vw, 2.4rem);
+  line-height: 1.1;
+}
+
+@media (min-width: 768px) {
+  .marca img {
+    width: 64px;
+    height: 64px;
+  }
+}
+
+.marca p {
+  margin: 0;
+  color: var(--ff-texto-suave);
+  font-size: 1.05rem;
+}
+
+.marca .btn {
+  margin-left: auto;
+}
+
+/* No celular, o botão "Agendar" ocupa a largura toda: fica fácil de tocar */
+@media (max-width: 575.98px) {
+  .marca .btn {
+    width: 100%;
+  }
+}
+
+/* Menu principal (navbar do Bootstrap com as cores do site) */
+.navbar.menu-principal {
+  --bs-navbar-color: #fff;
+  --bs-navbar-hover-color: var(--ff-amarelo);
+  --bs-navbar-active-color: #fff;
+  --bs-navbar-toggler-border-color: rgba(255, 255, 255, .7);
+  --bs-navbar-nav-link-padding-x: 1rem;
+  padding-block: 0;
+  background-color: var(--ff-verde-escuro);
+}
+
+.menu-principal .navbar-toggler {
+  margin-block: .5rem;
+  font-weight: 700;
+}
+
+.menu-principal .nav-link {
+  padding-block: .85rem;
+  font-weight: 700;
+}
+
+/* Página atual: sublinhado amarelo */
+.menu-principal .nav-link.active {
+  box-shadow: inset 0 -4px 0 var(--ff-amarelo);
+}
+
+.menu-principal .nav-link:focus-visible,
+.menu-principal .navbar-toggler:focus-visible {
+  outline: 3px solid var(--ff-amarelo);
+  outline-offset: -3px;
+  box-shadow: none;
+}
+
+
+/* ---------- 5. Botões do site ---------- */
+/* O Bootstrap desenha os botões a partir destas variáveis --bs-btn-* */
+
+/* Principal: verde */
+.btn-ff {
+  --bs-btn-color: #fff;
+  --bs-btn-bg: var(--ff-verde);
+  --bs-btn-border-color: var(--ff-verde);
+  --bs-btn-hover-color: #fff;
+  --bs-btn-hover-bg: var(--ff-verde-escuro);
+  --bs-btn-hover-border-color: var(--ff-verde-escuro);
+  --bs-btn-active-color: #fff;
+  --bs-btn-active-bg: var(--ff-verde-noite);
+  --bs-btn-active-border-color: var(--ff-verde-noite);
+  --bs-btn-focus-shadow-rgb: 245, 158, 11;
+  --bs-btn-font-weight: 700;
+}
+
+/* Destaque: amarelo com texto escuro (o branco não teria contraste no amarelo) */
+.btn-ff-destaque {
+  --bs-btn-color: #1f2937;
+  --bs-btn-bg: var(--ff-amarelo);
+  --bs-btn-border-color: var(--ff-amarelo);
+  --bs-btn-hover-color: #1f2937;
+  --bs-btn-hover-bg: var(--ff-amarelo-forte);
+  --bs-btn-hover-border-color: var(--ff-amarelo-forte);
+  --bs-btn-active-color: #1f2937;
+  --bs-btn-active-bg: var(--ff-amarelo-forte);
+  --bs-btn-active-border-color: var(--ff-amarelo-forte);
+  --bs-btn-focus-shadow-rgb: 251, 191, 36;
+  --bs-btn-font-weight: 800;
+}
+
+/* Secundário: contorno verde */
+.btn-outline-ff {
+  --bs-btn-color: var(--ff-verde);
+  --bs-btn-bg: transparent;
+  --bs-btn-border-color: var(--ff-verde);
+  --bs-btn-hover-color: #fff;
+  --bs-btn-hover-bg: var(--ff-verde);
+  --bs-btn-hover-border-color: var(--ff-verde);
+  --bs-btn-active-color: #fff;
+  --bs-btn-active-bg: var(--ff-verde-escuro);
+  --bs-btn-active-border-color: var(--ff-verde-escuro);
+  --bs-btn-focus-shadow-rgb: 245, 158, 11;
+  --bs-btn-font-weight: 700;
+}
+
+
+/* ---------- 6. Carrossel (página inicial) ---------- */
+.carrossel {
+  overflow: hidden;
+  border-radius: 1rem;
+  background-color: var(--ff-verde-noite);
+  box-shadow: 0 .5rem 1.5rem rgba(15, 23, 42, .12);
+}
+
+/* Cada destaque: texto de um lado, foto do outro.
+   No celular a foto fica em cima e o texto embaixo. */
+.carrossel-slide {
+  display: flex;
+  flex-direction: column-reverse;
+}
+
+.carrossel-foto {
+  width: 100%;
+  height: 230px;
+  object-fit: cover;
+}
+
+/* Ajuste do enquadramento da foto do banho, para não cortar a espuma */
+.foco-alto {
+  object-position: 50% 30%;
+}
+
+.carrossel-texto {
+  min-height: 13rem;
+  padding: 1.25rem 1.25rem 1.5rem;
+  background-color: var(--ff-verde-noite);
+  color: #fff;
+}
+
+.carrossel-texto h3 {
+  color: var(--ff-amarelo);
+  font-size: 1.5rem;
+}
+
+.carrossel-texto p {
+  margin-bottom: 1rem;
+}
+
+@media (min-width: 768px) {
+  .carrossel-slide {
+    flex-direction: row;
+    height: 330px;
+  }
+
+  .carrossel-foto {
+    width: 56%;
+    height: 100%;
+  }
+
+  .carrossel-texto {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: flex-start;
+    width: 44%;
+    min-height: 0;
+    padding: 2rem 2rem 2rem 4.5rem;
+  }
+
+  .carrossel-texto h3 {
+    font-size: 1.85rem;
+  }
+}
+
+@media (min-width: 1200px) {
+  .carrossel-slide {
+    height: 400px;
+  }
+
+  .carrossel-texto {
+    padding-left: 5.5rem;
+  }
+
+  .carrossel-texto h3 {
+    font-size: 2.2rem;
+  }
+}
+
+/* Setas: um círculo escuro atrás do ícone para ele aparecer sobre qualquer foto */
+.carrossel .carousel-control-prev,
+.carrossel .carousel-control-next {
+  width: 4rem;
+  opacity: .9;
+}
+
+.carrossel .carousel-control-prev-icon,
+.carrossel .carousel-control-next-icon {
+  width: 2.6rem;
+  height: 2.6rem;
+  border-radius: 50%;
+  background-color: rgba(0, 0, 0, .45);
+  background-size: 55%;
+}
+
+/* Barra abaixo das fotos: botão Pausar/Continuar e os indicadores */
+.carrossel-barra {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: .5rem 1rem;
+  padding: .5rem 1rem;
+  background-color: var(--ff-creme);
+}
+
+.carrossel-barra .carousel-indicators {
+  position: static;
+  margin: 0 0 0 auto;
+}
+
+.carrossel-barra .carousel-indicators [data-bs-target] {
+  width: 14px;
+  height: 14px;
+  margin: 5px;
+  border: 2px solid var(--ff-verde);
+  border-radius: 50%;
+  background-color: #fff;
+  opacity: 1;
+}
+
+.carrossel-barra .carousel-indicators .active {
+  background-color: var(--ff-verde);
+}
+
+
+/* ---------- 7. Cartões e seções ---------- */
+.faixa-creme {
+  background-color: var(--ff-creme);
+}
+
+.cartao {
+  overflow: hidden;
+  border: 1px solid var(--ff-borda);
+  border-radius: 1rem;
+}
+
+/* Só os cartões que são links "levantam" com o mouse em cima */
+.cartao-link {
+  transition: transform .2s ease, box-shadow .2s ease;
+}
+
+.cartao-link:hover,
+.cartao-link:focus-within {
+  transform: translateY(-4px);
+  box-shadow: 0 .75rem 1.5rem rgba(15, 23, 42, .12);
+}
+
+.cartao .card-img-top {
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+}
+
+.cartao h4 a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.cartao h4 a:hover {
+  text-decoration: underline;
+}
+
+.preco {
+  margin: 0;
+  color: var(--ff-titulo);
+  font-size: 1.25rem;
+}
+
+/* Botões de categoria na página de produtos */
+.categorias {
+  --bs-nav-pills-link-active-bg: var(--ff-verde);
+  gap: .5rem;
+}
+
+.categorias .nav-link {
+  border: 2px solid var(--ff-verde);
+  color: var(--ff-verde);
+  font-weight: 700;
+}
+
+.categorias .nav-link:hover {
+  background-color: var(--ff-verde);
+  color: #fff;
+}
+
+/* Dica do dia (página inicial) */
+.dica {
+  padding: 1.5rem;
+  border-left: 6px solid var(--ff-amarelo);
+  border-radius: 1rem;
+  background-color: var(--ff-creme);
+}
+
+.dica h3 {
+  color: var(--ff-titulo);
+}
+
+/* Lista de horários na página de contato: o dia de hoje fica destacado */
+.lista-horarios li {
+  padding: .35rem .5rem;
+  border-radius: .5rem;
+}
+
+.lista-horarios li.hoje {
+  background-color: var(--ff-verde-claro);
+  font-weight: 700;
+}
+
+.selo-hoje {
+  background-color: var(--ff-verde);
+  color: #fff;
+}
+
+
+/* ---------- 8. Tabela de serviços ---------- */
+.tabela-servicos {
+  --bs-table-hover-bg: var(--ff-verde-claro);
+}
+
+.tabela-servicos thead {
+  --bs-table-bg: var(--ff-verde);
+  --bs-table-color: #fff;
+}
+
+.tabela-servicos caption {
+  color: var(--ff-texto);
+  font-weight: 700;
+}
+
+.tabela-servicos thead th,
+.tabela-servicos th[scope="row"],
+.tabela-servicos .valor {
+  white-space: nowrap;
+}
+
+.tabela-servicos .valor {
+  font-weight: 700;
+}
+
+/* Selos "Sim" / "Não" da coluna Tele-busca */
+.selo {
+  display: inline-block;
+  padding: .15rem .65rem;
+  border-radius: 999px;
+  font-weight: 700;
+  font-size: .875rem;
+}
+
+.selo-sim {
+  background-color: #bbf7d0;
+  color: #14532d;
+}
+
+.selo-nao {
+  background-color: #f3f4f6;
+  color: #374151;
+}
+
+
+/* ---------- 9. Formulário de agendamento e resumo ---------- */
+
+/* Cada etapa do formulário (1. Seus dados, 2. Dados do pet, 3. Serviço) */
+.bloco-form {
+  margin-bottom: 1.5rem;
+  padding: 1.25rem;
+  border: 1px solid var(--ff-borda);
+  border-radius: 1rem;
+  background-color: var(--bs-body-bg);
+}
+
+.titulo-passo {
+  display: flex;
+  align-items: center;
+  gap: .6rem;
+  margin: 0 0 .75rem;
+  color: var(--ff-titulo);
+  font-size: 1.35rem;
+}
+
+.numero-passo {
+  display: inline-grid;
+  place-items: center;
+  flex-shrink: 0;
+  width: 2rem;
+  height: 2rem;
+  border-radius: 50%;
+  background-color: var(--ff-verde);
+  color: #fff;
+  font-size: 1rem;
+}
+
+/* Título de grupos dentro de uma etapa (Sexo, Endereço, Espécie...) */
+.legenda-grupo {
+  margin-bottom: .35rem;
+  font-size: 1rem;
+  font-weight: 700;
+}
+
+.obrigatorio {
+  color: #b91c1c;
+  font-weight: 800;
+}
+
+/* Cores do Bootstrap trocadas pelo verde do site nos campos */
+.form-control:focus,
+.form-select:focus,
+.form-check-input:focus {
+  border-color: var(--ff-verde);
+  box-shadow: 0 0 0 .25rem rgba(15, 118, 110, .3);
+}
+
+.form-check-input:checked {
+  background-color: var(--ff-verde);
+  border-color: var(--ff-verde);
+}
+
+/* Opções em forma de cartão (serviço e forma de atendimento):
+   clicar em qualquer parte do cartão marca a opção */
+.opcao-cartao {
+  position: relative;
+  height: 100%;
+  margin: 0;
+  padding: .9rem 1rem .9rem 2.75rem;
+  border: 2px solid var(--ff-borda);
+  border-radius: .75rem;
+  transition: border-color .15s ease, background-color .15s ease;
+}
+
+.opcao-cartao .form-check-input {
+  margin-top: .3rem;
+  margin-left: -1.75rem;
+}
+
+.opcao-cartao .form-check-label {
+  cursor: pointer;
+}
+
+.opcao-cartao .form-check-label::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+}
+
+.opcao-cartao:hover {
+  border-color: var(--ff-verde);
+}
+
+.opcao-cartao:has(.form-check-input:checked) {
+  border-color: var(--ff-verde);
+  background-color: var(--ff-verde-claro);
+}
+
+.opcao-cartao:has(.form-check-input:focus-visible) {
+  outline: 3px solid var(--ff-amarelo-forte);
+  outline-offset: 2px;
+}
+
+.opcao-cartao:has(.is-invalid) {
+  border-color: var(--bs-form-invalid-border-color);
+}
+
+.opcao-preco {
+  font-weight: 800;
+  white-space: nowrap;
+}
+
+/* Contador de caracteres das observações */
+.contador {
+  float: right;
+}
+
+/* Resumo do agendamento: acompanha a rolagem no computador */
+.resumo {
+  border: 2px solid var(--ff-verde);
+  border-radius: 1rem;
+}
+
+@media (min-width: 992px) {
+  .resumo {
+    position: sticky;
+    top: 1rem;
+  }
+}
+
+.resumo-lista {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: .35rem .75rem;
+}
+
+.resumo-lista dt {
+  font-weight: 700;
+}
+
+.resumo-lista dd {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+
+.resumo-valores td:last-child {
+  text-align: right;
+  white-space: nowrap;
+}
+
+/* "Nenhum serviço escolhido" ocupa as duas colunas e fica à esquerda */
+.resumo-valores td[colspan] {
+  text-align: left;
+}
+
+.resumo-valores tfoot th,
+.resumo-valores tfoot td {
+  border-bottom: 0;
+  font-size: 1.15rem;
+  font-weight: 800;
+}
+
+/* Total no celular, logo acima do botão de confirmar */
+.total-movel {
+  padding: .75rem 1rem;
+  border-radius: .75rem;
+  background-color: var(--ff-verde-claro);
+  font-size: 1.1rem;
+}
+
+
+/* ---------- 10. Rodapé e botão "voltar ao topo" ---------- */
+.rodape {
+  margin-top: 3rem;
+  padding-block: 2rem;
+  background-color: var(--ff-verde-noite);
+  color: #e5e7eb;
+}
+
+.rodape a {
+  color: #fde68a;
+}
+
+.rodape a:hover {
+  color: #fff;
+}
+
+.rodape .list-inline-item:not(:last-child)::after {
+  content: "|";
+  margin-left: .6rem;
+  opacity: .6;
+}
+
+.voltar-topo {
+  position: fixed;
+  right: 1rem;
+  bottom: 1rem;
+  z-index: 1030;
+  display: grid;
+  place-items: center;
+  width: 3rem;
+  height: 3rem;
+  border-radius: 50%;
+  background-color: var(--ff-verde);
+  box-shadow: 0 .25rem .75rem rgba(15, 23, 42, .25);
+  color: #fff;
+  font-size: 1.3rem;
+  text-decoration: none;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity .2s ease, visibility .2s ease;
+}
+
+.voltar-topo.visivel {
+  opacity: 1;
+  visibility: visible;
+}
+
+.voltar-topo:hover {
+  background-color: var(--ff-verde-escuro);
+  color: #fff;
+}
+
+
+/* ---------- 11. Alto contraste ---------- */
+/* Ligado pelo botão "Alto contraste" (js/acessibilidade.js): o <html> recebe
+   a classe .alto-contraste e o tema escuro do Bootstrap (data-bs-theme="dark").
+   Fundo preto, texto branco, links e botões amarelos. */
+html.alto-contraste {
+  --ff-verde: #ffe600;
+  --ff-verde-escuro: #000;
+  --ff-verde-noite: #000;
+  --ff-verde-claro: #000;
+  --ff-amarelo: #ffe600;
+  --ff-amarelo-forte: #ffe600;
+  --ff-creme: #000;
+  --ff-texto: #fff;
+  --ff-texto-suave: #fff;
+  --ff-titulo: #fff;
+  --ff-borda: #fff;
+
+  --bs-body-bg: #000;
+  --bs-body-color: #fff;
+  --bs-emphasis-color: #fff;
+  --bs-secondary-color: #fff;
+  --bs-border-color: #fff;
+  --bs-link-color-rgb: 255, 230, 0;
+  --bs-link-hover-color-rgb: 255, 255, 255;
+}
+
+html.alto-contraste a:not(.btn):not(.nav-link):not(.pular-conteudo):not(.voltar-topo) {
+  color: #ffe600;
+  text-decoration: underline;
+}
+
+html.alto-contraste .marca,
+html.alto-contraste .menu-principal,
+html.alto-contraste .rodape,
+html.alto-contraste .carrossel-barra {
+  border-bottom: 1px solid #fff;
+}
+
+html.alto-contraste .card,
+html.alto-contraste .cartao,
+html.alto-contraste .dica,
+html.alto-contraste .bloco-form,
+html.alto-contraste .resumo,
+html.alto-contraste .opcao-cartao {
+  border: 2px solid #fff;
+  background-color: #000;
+}
+
+/* Botões: fundo preto, texto e borda amarelos; invertem com o mouse em cima */
+html.alto-contraste .btn-ff,
+html.alto-contraste .btn-ff-destaque,
+html.alto-contraste .btn-outline-ff,
+html.alto-contraste .acessibilidade .btn {
+  --bs-btn-color: #ffe600;
+  --bs-btn-bg: #000;
+  --bs-btn-border-color: #ffe600;
+  --bs-btn-hover-color: #000;
+  --bs-btn-hover-bg: #ffe600;
+  --bs-btn-hover-border-color: #ffe600;
+  --bs-btn-active-color: #000;
+  --bs-btn-active-bg: #ffe600;
+  --bs-btn-active-border-color: #ffe600;
+  --bs-btn-border-width: 2px;
+}
+
+html.alto-contraste .acessibilidade .btn[aria-pressed="true"] {
+  background-color: #ffe600;
+  color: #000;
+}
+
+html.alto-contraste .numero-passo,
+html.alto-contraste .voltar-topo,
+html.alto-contraste .selo-hoje {
+  border: 2px solid #ffe600;
+  background-color: #000;
+  color: #ffe600;
+}
+
+html.alto-contraste .situacao,
+html.alto-contraste .selo {
+  border: 1px solid #fff;
+  background-color: #000;
+  color: #fff;
+}
+
+html.alto-contraste .tabela-servicos thead {
+  --bs-table-bg: #000;
+  --bs-table-color: #ffe600;
+}
+
+html.alto-contraste .categorias .nav-link {
+  border-color: #ffe600;
+  color: #ffe600;
+}
+
+html.alto-contraste .categorias .nav-link:hover {
+  background-color: #ffe600;
+  color: #000;
+}
+
+html.alto-contraste .carrossel-barra .carousel-indicators [data-bs-target] {
+  border-color: #fff;
+  background-color: #000;
+}
+
+html.alto-contraste .carrossel-barra .carousel-indicators .active {
+  background-color: #ffe600;
+}
+
+html.alto-contraste .form-control,
+html.alto-contraste .form-select {
+  border-color: #fff;
+  background-color: #000;
+  color: #fff;
+}
+
+html.alto-contraste .form-control::placeholder {
+  color: #d1d5db;
+}
+
+html.alto-contraste .form-check-input {
+  border: 2px solid #fff;
+  background-color: #000;
+}
+
+/* O "visto" do Bootstrap é branco: fica sobre fundo preto, com borda amarela */
+html.alto-contraste .form-check-input:checked {
+  border-color: #ffe600;
+  background-color: #000;
+}
+
+html.alto-contraste .opcao-cartao:has(.form-check-input:checked) {
+  border-color: #ffe600;
+  background-color: #000;
+}
+
+html.alto-contraste .obrigatorio {
+  color: #ffe600;
+}
+
+html.alto-contraste .lista-horarios li.hoje {
+  outline: 2px solid #ffe600;
+}
+
+
+/* ---------- 12. Menos movimento ---------- */
+/* Quem ativou "reduzir movimento" no sistema não vê animações de enfeite.
+   (O carrossel também começa parado: veja js/inicio.js.) */
+@media (prefers-reduced-motion: reduce) {
+  .cartao-link,
+  .opcao-cartao,
+  .voltar-topo {
+    transition: none;
+  }
+
+  .cartao-link:hover,
+  .cartao-link:focus-within {
+    transform: none;
+  }
+}

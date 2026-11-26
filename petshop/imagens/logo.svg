@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-labelledby="titulo-logo">
+  <!-- Logotipo do Focinho Feliz: uma patinha amarela num círculo verde.
+       Também é usado como ícone da aba do navegador (favicon). -->
+  <title id="titulo-logo">Focinho Feliz Pet Shop</title>
+  <circle cx="32" cy="32" r="32" fill="#0f766e"/>
+  <g fill="#fbbf24">
+    <!-- quatro dedos -->
+    <ellipse cx="18.5" cy="27" rx="4.6" ry="6" transform="rotate(-20 18.5 27)"/>
+    <ellipse cx="26.5" cy="18.5" rx="4.6" ry="6.2" transform="rotate(-6 26.5 18.5)"/>
+    <ellipse cx="37.5" cy="18.5" rx="4.6" ry="6.2" transform="rotate(6 37.5 18.5)"/>
+    <ellipse cx="45.5" cy="27" rx="4.6" ry="6" transform="rotate(20 45.5 27)"/>
+    <!-- almofada da pata -->
+    <path d="M32 30.5c-6.6 0-13 8.4-13 14 0 3.8 2.8 5.8 6.2 5.8 2.9 0 4.3-1.9 6.8-1.9s3.9 1.9 6.8 1.9c3.4 0 6.2-2 6.2-5.8 0-5.6-6.4-14-13-14z"/>
+  </g>
+</svg>

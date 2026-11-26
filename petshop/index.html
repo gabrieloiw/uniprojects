@@ -6,63 +6,288 @@
   <meta name="description" content="Focinho Feliz Pet Shop: alimentação, brinquedos, acessórios e serviços para cães e gatos em Porto Alegre.">
   <meta name="author" content="Gabriel Ferreira">
   <title>Início | Focinho Feliz Pet Shop</title>
+
+  <!-- Acessibilidade: aplica o tamanho da letra e o contraste escolhidos antes de a página aparecer -->
+  <script src="js/acessibilidade.js"></script>
+
+  <!-- Ícone da aba do navegador -->
+  <link rel="icon" href="imagens/logo.svg" type="image/svg+xml">
+
+  <!-- Fonte Nunito (Google Fonts) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&display=swap">
+
+  <!-- Bootstrap 5.3 e Bootstrap Icons pela CDN jsDelivr.
+       O "integrity" confere se o arquivo recebido é exatamente o original. -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/css/bootstrap.min.css" integrity="sha384-yEPZ7jP9S0QKiUQ0m3jjsO4ProIW7wvR9gXkI7JOGa2XVsw53Yke2bsdkBbjmmiX" crossorigin="anonymous">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.2/font/bootstrap-icons.min.css" integrity="sha384-nWN3KqaaVcbEsCjLSV+2jMjh62Iny/+mN3srM8TZeM8N6aj7eDl5wwYggjAJ4/sJ" crossorigin="anonymous">
+
+  <!-- Estilos do site (depois do Bootstrap, para poder ajustá-lo) -->
+  <link rel="stylesheet" href="css/estilo.css">
+
+  <!-- Scripts com "defer": rodam depois que o HTML todo foi lido, nesta ordem -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/js/bootstrap.bundle.min.js" integrity="sha384-WyOxWvTyr1QaMPfiPJSv76iReVthorl5uWlFtZPyK0IEB0hGzo9y5Bp9mYanr8Bu" crossorigin="anonymous" defer></script>
+  <script src="js/principal.js" defer></script>
+  <script src="js/inicio.js" defer></script>
 </head>
 <body>
-  <header>
-    <h1>Focinho Feliz Pet Shop</h1>
-    <p>Cuidado e carinho para o seu melhor amigo.</p>
-    <p>Avenida das Quatro Patas, 123 – Porto Alegre/RS | Telefone: (51) 0000-0000</p>
-    <p>Segunda a sexta, das 8h às 19h | Sábado, das 8h às 14h</p>
-    <nav>
-      <ul>
-        <li><a href="index.html">Início</a></li>
-        <li><a href="produtos.html">Produtos</a></li>
-        <li><a href="servicos.html">Serviços</a></li>
-        <li><a href="contato.html">Contato</a></li>
-      </ul>
+  <!-- Primeiro item da página: quem navega pelo teclado ou leitor de tela pula direto ao conteúdo -->
+  <a class="pular-conteudo" href="#conteudo">Pular para o conteúdo</a>
+
+  <!-- ===================== CABEÇALHO (igual em todas as páginas) ===================== -->
+  <header id="topo" tabindex="-1">
+    <!-- Faixa do topo: endereço, telefone, horário, situação da loja e acessibilidade -->
+    <div class="faixa-topo">
+      <div class="container">
+        <p>
+          <span class="item-topo"><i class="bi bi-geo-alt" aria-hidden="true"></i>Avenida das Quatro Patas, 123 – Porto Alegre/RS</span>
+          <span class="separador" aria-hidden="true">|</span>
+          <span class="item-topo"><i class="bi bi-telephone" aria-hidden="true"></i>Telefone: (51) 0000-0000</span>
+        </p>
+        <p>
+          <span class="item-topo"><i class="bi bi-clock" aria-hidden="true"></i>Segunda a sexta, das 8h às 19h</span>
+          <span class="separador" aria-hidden="true">|</span>
+          <span class="item-topo">Sábado, das 8h às 14h</span>
+          <!-- "Aberto agora" ou "Fechado agora": escrito por js/principal.js -->
+          <span id="situacao-loja" class="situacao"></span>
+        </p>
+        <!-- Botões de acessibilidade (js/acessibilidade.js) -->
+        <div class="acessibilidade" role="group" aria-labelledby="titulo-acessibilidade">
+          <span id="titulo-acessibilidade" class="acessibilidade-titulo"><i class="bi bi-universal-access" aria-hidden="true"></i>Acessibilidade</span>
+          <button type="button" class="btn btn-sm" data-letra="diminuir" aria-label="Diminuir o tamanho da letra">A-</button>
+          <button type="button" class="btn btn-sm" data-letra="padrao" aria-label="Voltar ao tamanho padrão da letra">A</button>
+          <button type="button" class="btn btn-sm" data-letra="aumentar" aria-label="Aumentar o tamanho da letra">A+</button>
+          <button type="button" class="btn btn-sm" id="botao-contraste" aria-pressed="false"><i class="bi bi-circle-half" aria-hidden="true"></i>Alto contraste</button>
+          <span id="aviso-acessibilidade" class="visually-hidden" aria-live="polite"></span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Logotipo, nome e slogan -->
+    <div class="marca">
+      <div class="container">
+        <img src="imagens/logo.svg" alt="" width="64" height="64">
+        <div>
+          <h1>Focinho Feliz Pet Shop</h1>
+          <p>Cuidado e carinho para o seu melhor amigo.</p>
+        </div>
+        <a class="btn btn-ff-destaque btn-lg" href="agendamento.html"><i class="bi bi-calendar-check" aria-hidden="true"></i> Agendar banho e tosa</a>
+      </div>
+    </div>
+
+    <!-- Menu principal: no celular vira o botão "Menu", que abre e fecha a lista (Bootstrap) -->
+    <nav class="navbar navbar-expand-md menu-principal" aria-label="Menu principal">
+      <div class="container">
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menu-links" aria-controls="menu-links" aria-expanded="false">
+          <i class="bi bi-list" aria-hidden="true"></i> Menu
+        </button>
+        <div class="collapse navbar-collapse" id="menu-links">
+          <ul class="navbar-nav">
+            <li class="nav-item"><a class="nav-link active" aria-current="page" href="index.html">Início</a></li>
+            <li class="nav-item"><a class="nav-link" href="produtos.html">Produtos</a></li>
+            <li class="nav-item"><a class="nav-link" href="servicos.html">Serviços</a></li>
+            <li class="nav-item"><a class="nav-link" href="agendamento.html">Agendamento</a></li>
+            <li class="nav-item"><a class="nav-link" href="contato.html">Contato</a></li>
+          </ul>
+        </div>
+      </div>
     </nav>
   </header>
 
-  <hr>
+  <!-- ===================== CONTEÚDO ===================== -->
+  <main id="conteudo" tabindex="-1">
 
-  <main>
-    <h2>Bem-vindo ao Focinho Feliz!</h2>
-    <p>Somos um petshop de bairro dedicado ao bem-estar de cães e gatos. Aqui você encontra alimentação, brinquedos e acessórios de qualidade, além de serviços de banho, tosa, saúde e hospedagem, feitos por uma equipe que trata cada pet como parte da família.</p>
+    <!-- Carrossel de destaques (Bootstrap). A troca automática e o botão Pausar estão em js/inicio.js -->
+    <div class="container mt-4">
+      <h2 id="titulo-destaques" class="visually-hidden">Destaques</h2>
+      <div id="carrossel-destaques" class="carousel slide carrossel" role="region" aria-roledescription="carrossel" aria-labelledby="titulo-destaques">
+        <div class="carousel-inner" aria-live="off">
 
-    <section>
-      <h3>Produtos</h3>
-      <p>Trabalhamos com três categorias:</p>
-      <ul>
-        <li><a href="produtos.html#alimentacao">Alimentação</a>: rações para cães e gatos.</li>
-        <li><a href="produtos.html#brinquedos">Brinquedos</a>: diversão para gastar energia e evitar o tédio.</li>
-        <li><a href="produtos.html#acessorios">Acessórios</a>: conforto e segurança no dia a dia.</li>
-      </ul>
+          <div class="carousel-item active" role="group" aria-roledescription="destaque" aria-label="1 de 4">
+            <div class="carrossel-slide">
+              <div class="carrossel-texto">
+                <h3>Banho com carinho</h3>
+                <p>Shampoo neutro, secagem, escovação, limpeza dos ouvidos e corte de unhas. A partir de R$ 50,00.</p>
+                <a class="btn btn-ff-destaque" href="agendamento.html">Agendar banho</a>
+              </div>
+              <img class="carrossel-foto foco-alto" src="imagens/carrossel/banho.jpg" width="1400" height="937" alt="Cachorro chihuahua tomando banho numa bacia laranja, com um montinho de espuma na cabeça">
+            </div>
+          </div>
+
+          <div class="carousel-item" role="group" aria-roledescription="destaque" aria-label="2 de 4">
+            <div class="carrossel-slide">
+              <div class="carrossel-texto">
+                <h3>Tosa na medida certa</h3>
+                <p>Tosa higiênica ou na tesoura, de acordo com a raça. Com a tele-busca, buscamos o seu pet em casa e o levamos de volta.</p>
+                <a class="btn btn-ff-destaque" href="agendamento.html">Agendar tosa</a>
+              </div>
+              <img class="carrossel-foto" src="imagens/carrossel/tosa.jpg" width="1400" height="933" alt="Cachorro yorkshire de pelo comprido e dourado, com coleira vermelha, apoiado na borda de uma banheira branca">
+            </div>
+          </div>
+
+          <div class="carousel-item" role="group" aria-roledescription="destaque" aria-label="3 de 4">
+            <div class="carrossel-slide">
+              <div class="carrossel-texto">
+                <h3>Alimentação de qualidade</h3>
+                <p>Rações para cães e gatos, completas e balanceadas, para cada fase da vida do seu pet.</p>
+                <a class="btn btn-ff-destaque" href="produtos.html#alimentacao">Ver rações</a>
+              </div>
+              <img class="carrossel-foto" src="imagens/carrossel/alimentacao.jpg" width="1400" height="933" alt="Vista de cima de um pote azul cheio de ração, com as patas brancas de um cachorro ao lado, sobre um piso de madeira">
+            </div>
+          </div>
+
+          <div class="carousel-item" role="group" aria-roledescription="destaque" aria-label="4 de 4">
+            <div class="carrossel-slide">
+              <div class="carrossel-texto">
+                <h3>Brinquedos para gastar energia</h3>
+                <p>Bolas, varinhas e outros brinquedos para o seu pet se divertir e não ficar entediado.</p>
+                <a class="btn btn-ff-destaque" href="produtos.html#brinquedos">Ver brinquedos</a>
+              </div>
+              <img class="carrossel-foto" src="imagens/carrossel/brinquedos.jpg" width="1400" height="933" alt="Cachorro jack russell branco e marrom, de coleira, segurando uma bola laranja na boca num gramado">
+            </div>
+          </div>
+
+          <!-- Setas: a partir do tablet. No celular, troca-se deslizando o dedo ou pelos indicadores -->
+          <button class="carousel-control-prev d-none d-md-flex" type="button" data-bs-target="#carrossel-destaques" data-bs-slide="prev">
+            <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+            <span class="visually-hidden">Destaque anterior</span>
+          </button>
+          <button class="carousel-control-next d-none d-md-flex" type="button" data-bs-target="#carrossel-destaques" data-bs-slide="next">
+            <span class="carousel-control-next-icon" aria-hidden="true"></span>
+            <span class="visually-hidden">Próximo destaque</span>
+          </button>
+        </div>
+
+        <!-- Barra de controle: pausar/continuar a troca automática e um indicador por destaque -->
+        <div class="carrossel-barra">
+          <button type="button" class="btn btn-sm btn-outline-ff" id="carrossel-pausa" hidden>
+            <i class="bi bi-pause-fill" aria-hidden="true"></i>
+            <span class="texto-botao">Pausar</span><span class="visually-hidden"> a troca automática dos destaques</span>
+          </button>
+          <div class="carousel-indicators">
+            <button type="button" data-bs-target="#carrossel-destaques" data-bs-slide-to="0" class="active" aria-current="true" aria-label="Destaque 1: banho"></button>
+            <button type="button" data-bs-target="#carrossel-destaques" data-bs-slide-to="1" aria-label="Destaque 2: tosa"></button>
+            <button type="button" data-bs-target="#carrossel-destaques" data-bs-slide-to="2" aria-label="Destaque 3: alimentação"></button>
+            <button type="button" data-bs-target="#carrossel-destaques" data-bs-slide-to="3" aria-label="Destaque 4: brinquedos"></button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Boas-vindas, com a saudação e a dica do dia (js/inicio.js) -->
+    <section class="container my-5">
+      <div class="row g-4 align-items-center">
+        <div class="col-lg-7">
+          <h2>Bem-vindo ao Focinho Feliz!</h2>
+          <!-- Sem JavaScript, fica este texto; com ele, "Bom dia/Boa tarde/Boa noite" e a data de hoje -->
+          <p class="lead" id="saudacao">Olá! Que bom ter você e o seu pet por aqui.</p>
+          <p>Somos um petshop de bairro dedicado ao bem-estar de cães e gatos. Aqui você encontra alimentação, brinquedos e acessórios de qualidade, além de serviços de banho, tosa, saúde e hospedagem, feitos por uma equipe que trata cada pet como parte da família.</p>
+        </div>
+        <div class="col-lg-5">
+          <aside class="dica" aria-labelledby="titulo-dica">
+            <h3 id="titulo-dica" class="h5"><i class="bi bi-lightbulb" aria-hidden="true"></i> Dica do dia</h3>
+            <p id="dica-texto">Deixe sempre água fresca e limpa à disposição do seu pet e troque a água pelo menos duas vezes por dia.</p>
+            <button type="button" class="btn btn-sm btn-outline-ff" id="dica-outra" hidden>Outra dica</button>
+          </aside>
+        </div>
+      </div>
     </section>
 
-    <section>
-      <h3>Serviços</h3>
-      <p>Banho, tosa, consulta veterinária, vacinação, creche e hotel. Vários serviços contam com <strong>tele-busca</strong>: buscamos o seu pet em casa e o levamos de volta depois do atendimento.</p>
-      <p><a href="servicos.html">Veja todos os serviços e valores</a></p>
+    <!-- Produtos: as três categorias, cada cartão leva à categoria na página de produtos -->
+    <section class="faixa-creme py-5">
+      <div class="container">
+        <h3>Produtos</h3>
+        <p>Trabalhamos com três categorias:</p>
+        <div class="row row-cols-1 row-cols-md-3 g-4">
+          <div class="col">
+            <div class="card cartao cartao-link h-100">
+              <img src="imagens/racao-gatos.jpg" class="card-img-top" alt="Gato cinza comendo ração em um pote verde" width="400" height="300" loading="lazy">
+              <div class="card-body">
+                <h4 class="card-title h5"><a class="stretched-link" href="produtos.html#alimentacao">Alimentação</a></h4>
+                <p class="card-text">Rações para cães e gatos.</p>
+              </div>
+            </div>
+          </div>
+          <div class="col">
+            <div class="card cartao cartao-link h-100">
+              <img src="imagens/varinha-gatos.jpg" class="card-img-top" alt="Gato cinza brincando com um brinquedo pendurado em uma varinha" width="400" height="300" loading="lazy">
+              <div class="card-body">
+                <h4 class="card-title h5"><a class="stretched-link" href="produtos.html#brinquedos">Brinquedos</a></h4>
+                <p class="card-text">Diversão para gastar energia e evitar o tédio.</p>
+              </div>
+            </div>
+          </div>
+          <div class="col">
+            <div class="card cartao cartao-link h-100">
+              <img src="imagens/coleira-guia.jpg" class="card-img-top" alt="Cachorro beagle usando uma coleira verde presa a uma guia" width="400" height="300" loading="lazy">
+              <div class="card-body">
+                <h4 class="card-title h5"><a class="stretched-link" href="produtos.html#acessorios">Acessórios</a></h4>
+                <p class="card-text">Conforto e segurança no dia a dia.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Serviços e as duas formas de atendimento do agendamento -->
+    <section class="container py-5">
+      <div class="row g-4 align-items-center">
+        <div class="col-lg-6">
+          <h3>Serviços</h3>
+          <p>Banho, tosa, consulta veterinária, vacinação, creche e hotel. Vários serviços contam com <strong>tele-busca</strong>: buscamos o seu pet em casa e o levamos de volta depois do atendimento.</p>
+          <div class="d-flex flex-wrap gap-2">
+            <a class="btn btn-ff" href="agendamento.html"><i class="bi bi-calendar-check" aria-hidden="true"></i> Agendar banho e tosa</a>
+            <a class="btn btn-outline-ff" href="servicos.html">Veja todos os serviços e valores</a>
+          </div>
+        </div>
+        <div class="col-lg-6">
+          <div class="row g-3">
+            <div class="col-sm-6">
+              <div class="card cartao h-100">
+                <div class="card-body">
+                  <h4 class="h5"><i class="bi bi-truck icone" aria-hidden="true"></i> Tele-busca</h4>
+                  <p class="card-text">Buscamos o pet em casa e o levamos de volta. R$ 15,00 por trajeto, até 10 km da loja.</p>
+                </div>
+              </div>
+            </div>
+            <div class="col-sm-6">
+              <div class="card cartao h-100">
+                <div class="card-body">
+                  <h4 class="h5"><i class="bi bi-shop icone" aria-hidden="true"></i> Entrega no local</h4>
+                  <p class="card-text">Você traz o pet no horário marcado e o busca depois do atendimento.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
     </section>
   </main>
 
-  <hr>
-
-  <footer>
-    <nav>
-      <p>
-        <a href="index.html">Início</a> |
-        <a href="produtos.html">Produtos</a> |
-        <a href="servicos.html">Serviços</a> |
-        <a href="contato.html">Contato</a>
-      </p>
-    </nav>
-    <address>
-      Focinho Feliz Pet Shop – Avenida das Quatro Patas, 123 – Porto Alegre/RS<br>
-      Telefone: (51) 0000-0000 | E-mail: <a href="mailto:contato@focinhofeliz.example">contato@focinhofeliz.example</a>
-    </address>
-    <p><small>© 2026 Gabriel Ferreira. Projeto acadêmico: o Focinho Feliz é um petshop fictício e não realiza vendas.</small></p>
-    <p><small>Fotos dos produtos: <a href="https://www.pexels.com/">Pexels</a>. <a href="https://github.com/gabrieloiw/uniprojects/tree/main/petshop">Código-fonte e ajuda</a>.</small></p>
+  <!-- ===================== RODAPÉ (igual em todas as páginas) ===================== -->
+  <footer class="rodape">
+    <div class="container">
+      <nav aria-label="Links do rodapé">
+        <ul class="list-inline">
+          <li class="list-inline-item"><a href="index.html">Início</a></li>
+          <li class="list-inline-item"><a href="produtos.html">Produtos</a></li>
+          <li class="list-inline-item"><a href="servicos.html">Serviços</a></li>
+          <li class="list-inline-item"><a href="agendamento.html">Agendamento</a></li>
+          <li class="list-inline-item"><a href="contato.html">Contato</a></li>
+        </ul>
+      </nav>
+      <address>
+        Focinho Feliz Pet Shop – Avenida das Quatro Patas, 123 – Porto Alegre/RS<br>
+        Telefone: (51) 0000-0000 | E-mail: <a href="mailto:contato@focinhofeliz.example">contato@focinhofeliz.example</a>
+      </address>
+      <p><small>© 2026 Gabriel Ferreira. Projeto acadêmico: o Focinho Feliz é um petshop fictício e não realiza vendas.</small></p>
+      <p class="mb-0"><small>Fotos: <a href="https://www.pexels.com/">Pexels</a>. <a href="https://github.com/gabrieloiw/uniprojects/tree/main/petshop">Código-fonte e ajuda</a>.</small></p>
+    </div>
   </footer>
+
+  <!-- Volta ao topo: aparece depois de rolar a página (js/principal.js) -->
+  <a href="#topo" class="voltar-topo" id="voltar-topo"><i class="bi bi-arrow-up" aria-hidden="true"></i><span class="visually-hidden">Voltar ao topo</span></a>
 </body>
 </html>
